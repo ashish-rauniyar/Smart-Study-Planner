@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+    <div class="header-content">
+        <div class="logo">
+            <!-- Custom SVG Logo: Graduation Cap Icon -->
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 10V4H18V10C18 11.1 17.1 12 16 12H8C6.9 12 6 11.1 6 10V4H2V10C2 12.21 3.79 14 6 14H18C20.21 14 22 12.21 22 10Z" fill="#3b82f6"/>
+                <path d="M4 22V18C4 16.9 4.9 16 6 16H18C19.1 16 20 16.9 20 18V22H4Z" fill="#3b82f6"/>
+                <path d="M12 12C13.1 12 14 11.1 14 10V8C14 6.9 13.1 6 12 6C10.9 6 10 6.9 10 8V10C10 11.1 10.9 12 12 12Z" fill="#1e293b"/>
+            </svg>
+        </div>
+        <div class="header-text">
+            <h1>Smart Study Planner</h1>
+            <p class="header-description">Organize your study schedule and track academic tasks</p>
+        </div>
+    </div>
+</header>
+
+
+        <!-- Progress Overview -->
+        <div id="progress-overview" class="card">
+            <div class="card-header">
+                <h2 class="card-title">Study Progress</h2>
+                <p class="card-description">Your overall completion status</p>
+            </div>
+            <div class="card-content">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <p id="progress-text" class="progress-text">0% complete (0 of 0 tasks)</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <button id="tasks-btn" class="nav-btn active">Tasks</button>
+            <button id="goals-btn" class="nav-btn">Goals</button>
+            <button id="timeline-btn" class="nav-btn">Timeline</button>
+        </nav>
+
+        <!-- Tasks View -->
+        <div id="tasks-view" class="view active">
+            <div class="grid">
+                <!-- Add Task Form -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Add New Task</h2>
+                        <p class="card-description">Create a new study task</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-group">
+                            <label for="task-title">Task Title</label>
+                            <input type="text" id="task-title" placeholder="e.g., Complete math homework">
+                        </div>
+                        <div class="form-group">
+                            <label for="task-subject">Subject</label>
+                            <input type="text" id="task-subject" placeholder="e.g., Mathematics">
+                        </div>
+                        <div class="form-group">
+                            <label for="task-due">Due Date</label>
+                            <input type="date" id="task-due">
+                        </div>
+                        <div class="form-group">
+                            <label for="task-priority">Priority</label>
+                            <select id="task-priority">
+                                <option value="low" selected>Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-description">Description (Optional)</label>
+                            <textarea id="task-description" placeholder="Additional details about this task..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-time">Time Estimate (minutes)</label>
+                            <input type="number" id="task-time" value="30" min="1">
+                        </div>
+                        <button id="add-task-btn" class="btn primary full-width">Add Task</button>
+                    </div>
+                </div>
+
+                <!-- Task List -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Your Tasks</h2>
+                        <p id="task-count" class="card-description">0 total tasks</p>
+                    </div>
+                    <div id="task-list" class="card-content">
+                        <p class="empty-state">No tasks yet. Add your first task to get started!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Goals View -->
+        <div id="goals-view" class="view">
+            <div class="grid">
+                <!-- Add Goal Form -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Create Study Goal</h2>
+                        <p class="card-description">Set a long-term academic goal</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-group">
+                            <label for="goal-title">Goal Title</label>
+                            <input type="text" id="goal-title" placeholder="e.g., Finish Calculus course">
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-date">Target Date</label>
+                            <input type="date" id="goal-date">
+                        </div>
+                        <button id="add-goal-btn" class="btn primary full-width">Create Goal</button>
+                    </div>
+                </div>
+
+                <!-- Goals List -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Your Study Goals</h2>
+                        <p id="goal-count" class="card-description">0 ongoing goals</p>
+                    </div>
+                    <div id="goal-list" class="card-content">
+                        <p class="empty-state">No goals yet. Create your first study goal!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline View -->
+        <div id="timeline-view" class="view">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Study Timeline</h2>
+                    <p class="card-description">Upcoming tasks and deadlines</p>
+                </div>
+                <div id="timeline-list" class="card-content">
+                    <p class="empty-state">No upcoming tasks. Add tasks to see your timeline!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upcoming Tasks Reminder -->
+        <div id="upcoming-tasks" class="card" style="display: none;">
+            <div class="card-header">
+                <h2 class="card-title">Upcoming Tasks</h2>
+                <p class="card-description">Your nearest deadlines</p>
+            </div>
+            <div id="upcoming-list" class="card-content">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
